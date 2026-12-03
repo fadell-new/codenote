@@ -350,6 +350,14 @@ struct RichTextFormatBar: View {
     }
 }
 
+private struct AttributedBox: @unchecked Sendable {
+    let attributed: NSAttributedString?
+
+    init(_ attributed: NSAttributedString?) {
+        self.attributed = attributed
+    }
+}
+
 struct TextNoteEditorView: View {
     @EnvironmentObject private var app: AppModel
     @Environment(\.colorScheme) private var colorScheme
@@ -436,9 +444,13 @@ struct TextNoteEditorView: View {
         let noteID = note.id
         let fallback = note.plainText
 
-        let loaded = await Task.detached(priority: .userInitiated) {
-            store.load(noteID: noteID)
+        // NSAttributedString is not Sendable on iOS, but this box is an
+        // immutable snapshot created on the background queue and consumed on
+        // the main actor immediately afterwards.
+        let box = await Task.detached(priority: .userInitiated) {
+            AttributedBox(store.load(noteID: noteID))
         }.value
+        let loaded = box.attributed
 
         if let loaded {
             controller.setDocument(loaded)

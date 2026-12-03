@@ -2,7 +2,7 @@
 
 Status vocabulary: **Implemented** (code/UI wired), **Compiled** (macOS CI build passed), **Automated tested** (unit test passed), **Device tested** (run on a physical iPad), **Not tested**.
 
-> Final build/test status is maintained in [BUILD_VERIFICATION.md](BUILD_VERIFICATION.md). This report describes what is built and what is deliberately not.
+**Current evidence:** the app compiles on the GitHub macOS runner (Xcode 26.6, iOS SDK 26.5), the unsigned IPA packages successfully, and 16/16 unit tests pass on an iPad simulator. No physical iPad has run the app yet. Final links and hashes are in [BUILD_VERIFICATION.md](BUILD_VERIFICATION.md).
 
 ## A. Home / Library
 
@@ -156,12 +156,14 @@ Status vocabulary: **Implemented** (code/UI wired), **Compiled** (macOS CI build
 
 | Test area | Status |
 |---|---|
-| ZIP writer/reader round trip, Unicode, CRC, unsafe paths | Automated test |
-| Storage atomic write/read/delete and enumeration | Automated test |
-| Paper geometry | Automated test |
-| SwiftData ordering, cascade delete, search strings | Automated test |
-| Backup manifest Codable | Automated test |
-| Swift compilation / XcodeGen | Pending CI |
+| ZIP writer/reader round trip, Unicode, CRC, unsafe paths | 4 tests passed |
+| Storage atomic write/read/delete and enumeration | 3 tests passed |
+| Paper geometry | 3 tests passed |
+| SwiftData ordering, cascade delete, search strings | 4 tests passed |
+| Backup manifest Codable | Included above |
+| Rich-text archive with Thai + attachment + tabbed table | 2 tests passed |
+| Swift compilation / XcodeGen / IPA packaging | Passed on macOS run #3 |
+| iPad Simulator test suite | 16/16 passed |
 | Real iOS Simulator UI | Not tested |
 | PencilKit on Apple Pencil | Not device tested |
 | PDF import/export on device | Not device tested |

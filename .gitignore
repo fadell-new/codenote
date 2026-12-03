@@ -7,11 +7,14 @@ DerivedData/
 xcuserdata/
 *.xcuserstate
 
-# Packaging
+# Packaging and downloaded CI output
 Payload/
 dist/
+artifacts/
+test-artifacts/
 *.ipa
 *.xcresult
+first-build-errors.log
 
 # Tooling
 node_modules/

@@ -7,6 +7,11 @@
 <p align="center"><strong>A native iPad notebook for handwriting, rich text, and PDF markup.</strong><br>
 Offline-first. Local-only. No account, no subscription, no mandatory internet.</p>
 
+<p align="center">
+  <a href="https://github.com/fadell-new/codenote/actions/workflows/build.yml"><img src="https://github.com/fadell-new/codenote/actions/workflows/build.yml/badge.svg" alt="Build"></a>
+  <a href="https://github.com/fadell-new/codenote/actions/workflows/tests.yml"><img src="https://github.com/fadell-new/codenote/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+</p>
+
 ---
 
 Codenote is a native iPadOS app built with **SwiftUI, SwiftData, PencilKit, and PDFKit**. It is developed entirely on Windows and compiled on a GitHub-hosted macOS runner, then signed on the iPad with the user's own Apple ID through a sideloading tool.
@@ -17,15 +22,25 @@ Codenote is a native iPadOS app built with **SwiftUI, SwiftData, PencilKit, and 
 
 | Area | Implemented | Compiled | Automated tests | Device tested |
 |---|---|---|---|---|
-| Library, folders, tags, search, favourites, trash | Yes | Pending CI | Partial (data model) | No |
-| Rich text notes (Thai/multilingual) | Yes | Pending CI | No | No |
-| PencilKit notebooks, tools, shapes, pages | Yes | Pending CI | No | No |
-| PDF import, ink, highlighter, text boxes, export | Yes | Pending CI | No | No |
-| Backup / merge-restore (`.zip`) | Yes | Pending CI | Yes (ZIP + manifest) | No |
-| GitHub Actions macOS build → IPA | Yes | Pending first run | Pipeline | No |
+| Library, folders, tags, search, favourites, trash | Yes | Yes | Partial (SwiftData) | No |
+| Rich text notes (Thai/multilingual) | Yes | Yes | Yes (round-trip archive) | No |
+| PencilKit notebooks, tools, shapes, pages | Yes | Yes | No | No |
+| PDF import, ink, highlighter, text boxes, export | Yes | Yes | No | No |
+| Backup / merge-restore (`.zip`) | Yes | Yes | Yes (ZIP + manifest) | No |
+| GitHub Actions macOS build → IPA | Yes | Yes (run #3) | 16 unit tests passed | N/A |
 | Free-Apple-ID installation flow | Documented | N/A | N/A | No |
 
-Status is updated in [docs/FEATURES.md](docs/FEATURES.md) and [docs/BUILD_VERIFICATION.md](docs/BUILD_VERIFICATION.md) after each run.
+**Verified build:** [Actions run #47111673868](https://github.com/fadell-new/codenote/actions/runs/47111673868) · **Verified tests:** [Actions run #47111867686](https://github.com/fadell-new/codenote/actions/runs/47111867686) (16/16).
+
+| Artifact | Value |
+|---|---|
+| IPA | `Codenote-1.0.0-3.ipa` |
+| Size | 1,593,756 bytes |
+| SHA-256 | `574bcb0d5def8550b39e0ca611f63f6c02c15532a58b21d395d39f14d4d23c8c` |
+| Bundle | `com.codenote.app` · iPadOS 17.0+ · arm64 · iPad only |
+| Bundle checks | `Assets.car`, app icon, `PrivacyInfo.xcprivacy`, PDF document type all present |
+
+An unsigned `.ipa` still requires your own Apple-ID signing before installation. Exact evidence and run history are in [docs/BUILD_VERIFICATION.md](docs/BUILD_VERIFICATION.md).
 
 ## What is inside
 
@@ -97,20 +112,17 @@ No `.xcodeproj` is committed. [`project.yml`](project.yml) is the single source 
 
 Prerequisites: Windows 10/11, Git, and a GitHub account. No Mac is required.
 
-1. Authenticate GitHub CLI once:
+1. Clone the public repository:
+   ```powershell
+   git clone https://github.com/fadell-new/codenote.git
+   cd codenote
+   ```
+2. Authenticate GitHub CLI once if you want to push your own changes:
    ```powershell
    winget install GitHub.cli
    gh auth login
    ```
-2. Create and push the repository:
-   ```powershell
-   cd "path\to\codenote"
-   git init
-   git add .
-   git commit -m "Build Codenote"
-   gh repo create codenote --private --source . --remote origin --push
-   ```
-3. Open **Actions → Build Unsigned iPad IPA** on GitHub. The first run starts automatically after the push.
+3. Open **Actions → Build Unsigned iPad IPA** on GitHub. Builds run on pushes to `main`, or manually with **Run workflow**.
 4. Download the `Codenote-<version>-<run>` artifact, verify the `.sha256`, then sign the IPA with your own Apple ID as described in [docs/INSTALL_IPAD.md](docs/INSTALL_IPAD.md).
 
 Detailed instructions: [Windows setup](docs/SETUP_WINDOWS.md) · [iPad install](docs/INSTALL_IPAD.md).
@@ -176,7 +188,7 @@ This project distinguishes states honestly:
 - **Device tested** — exercised on a physical iPad.
 - **Not tested** — not yet verified.
 
-As of the initial implementation, laptop/device testing has not happened. Do not treat it as device-verified until [docs/BUILD_VERIFICATION.md](docs/BUILD_VERIFICATION.md) says so.
+The source compiles and all 16 unit tests pass on an iPad simulator. Physical-iPad testing has not happened yet. Do not treat PencilKit, PDF rendering, file pickers, Split View, or installation as device-verified until [docs/BUILD_VERIFICATION.md](docs/BUILD_VERIFICATION.md) says so.
 
 ## License and credits
 

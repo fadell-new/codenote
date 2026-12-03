@@ -34,17 +34,17 @@ Codenote is a native iPadOS app built with **SwiftUI, SwiftData, PencilKit, and 
 
 ### Download
 
-The unsigned IPA is attached to [GitHub Releases](https://github.com/fadell-new/codenote/releases/latest). Download the latest `Codenote-*.ipa`, verify its SHA-256, then sign it yourself as described in [docs/INSTALL_IPAD.md](docs/INSTALL_IPAD.md).
+The unsigned IPA is attached to [GitHub Releases](https://github.com/fadell-new/codenote/releases/tag/v1.0.1). Download `Codenote-1.0.1.ipa`, verify its SHA-256, then sign it yourself as described in [docs/INSTALL_IPAD.md](docs/INSTALL_IPAD.md).
 
-| Verified build artifact | Value |
+| Release artifact | Value |
 |---|---|
-| CI IPA | `Codenote-1.0.1-6.ipa` |
-| Size | 1,594,502 bytes |
-| SHA-256 | `91dab88258a82dbdbb1394c46863bfb66f770a416b0ddbed176878482e76aa9c` |
-| Bundle | `com.codenote.app` · 1.0.1 (6) · iPadOS 17.0+ · arm64 · iPad only |
+| IPA | `Codenote-1.0.1.ipa` |
+| Size | 1,594,505 bytes |
+| SHA-256 | `eca94a4d751d5e97e40d90755c418c011147f7079108f8421a4bb95766c316a6` |
+| Bundle | `com.codenote.app` · 1.0.1 (2) · iPadOS 17.0+ · arm64 · iPad only |
 | Bundle checks | `Assets.car`, app icon, `PrivacyInfo.xcprivacy`, PDF document type all present |
 
-The release asset may have a different hash because it is rebuilt from the release tag; its own `.sha256` is attached to the release. An unsigned `.ipa` still requires your own Apple-ID signing before installation. Exact evidence and run history are in [docs/BUILD_VERIFICATION.md](docs/BUILD_VERIFICATION.md).
+The matching `.sha256` is attached to the release. An unsigned `.ipa` still requires your own Apple-ID signing before installation. Exact evidence and run history are in [docs/BUILD_VERIFICATION.md](docs/BUILD_VERIFICATION.md).
 
 ## What is inside
 

@@ -67,9 +67,9 @@ Build logs are attached to the artifact and, on failure, to a separate log artif
 ## 5. Download and verify the IPA
 
 ```powershell
-gh run download --name "Codenote-1.0.0-<run-number>"
-Get-FileHash .\Codenote-1.0.0-<run-number>.ipa -Algorithm SHA256
-Get-Content .\Codenote-1.0.0-<run-number>.ipa.sha256
+gh run download --name "Codenote-<version>-<run-number>"
+Get-FileHash .\Codenote-<version>-<run-number>.ipa -Algorithm SHA256
+Get-Content .\Codenote-<version>-<run-number>.ipa.sha256
 ```
 
 The hashes must match before signing.
@@ -90,9 +90,9 @@ Rules of thumb:
 
 ### Versioning
 
-- Marketing version: `VERSION` (semantic version, e.g. `1.0.0`).
+- Marketing version: `VERSION` (semantic version, current `1.0.1`).
 - Build number: GitHub run number.
-- Tag release: `git tag v1.0.0 && git push origin v1.0.0`.
+- Tag release: `git tag v1.0.1 && git push origin v1.0.1`.
 - The release workflow verifies the tag matches `VERSION`.
 
 ### Icons

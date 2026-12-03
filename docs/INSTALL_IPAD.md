@@ -30,8 +30,8 @@ Sideloadly is the most direct, widely used Windows tool for installing IPAs on i
 2. Download Sideloadly from its official site (`sideloadly.io`) and install it.
 3. Verify the IPA hash on Windows:
    ```powershell
-   Get-FileHash .\Codenote-1.0.0-<run>.ipa -Algorithm SHA256
-   Get-Content .\Codenote-1.0.0-<run>.ipa.sha256
+   Get-FileHash .\Codenote-1.0.1.ipa -Algorithm SHA256
+   Get-Content .\Codenote-1.0.1.ipa.sha256
    ```
 4. Connect the iPad, unlock it, and tap **Trust This Computer**.
 5. Open Sideloadly. Drag the `.ipa` onto it.

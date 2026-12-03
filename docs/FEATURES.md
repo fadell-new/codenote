@@ -2,7 +2,7 @@
 
 Status vocabulary: **Implemented** (code/UI wired), **Compiled** (macOS CI build passed), **Automated tested** (unit test passed), **Device tested** (run on a physical iPad), **Not tested**.
 
-**Current evidence:** the app compiles on the GitHub macOS runner (Xcode 26.6, iOS SDK 26.5), the unsigned IPA packages successfully, and 20/20 unit/integration tests pass on an iPad simulator. No physical iPad has run the app yet. Final links and hashes are in [BUILD_VERIFICATION.md](BUILD_VERIFICATION.md).
+**Current evidence:** v1.0.1 compiles on the GitHub macOS runner (Xcode 26.6, iOS SDK 26.5), packages into an unsigned IPA ready for the user's own Apple-ID signing, and passes 20/20 unit/integration tests on an iPad simulator. The durable release is [v1.0.1](https://github.com/fadell-new/codenote/releases/tag/v1.0.1). No physical iPad has run the app yet. Final links and hashes are in [BUILD_VERIFICATION.md](BUILD_VERIFICATION.md).
 
 ## A. Home / Library
 

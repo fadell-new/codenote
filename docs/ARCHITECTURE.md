@@ -142,7 +142,7 @@ Codenote-Backup-YYYY-MM-DD.zip
 
 ## Testing strategy
 
-Unit tests target pure/service layers and SwiftData behavior:
+Unit and simulator-level integration tests target pure/service layers and SwiftData behavior:
 
 - ZIP round-trip with binary and Unicode content
 - unsafe path rejection
@@ -152,5 +152,10 @@ Unit tests target pure/service layers and SwiftData behavior:
 - paper geometry
 - model ordering/cascade
 - backup manifest coding
+- secure rich-text round-trip with Thai, an image attachment, and a tabbed table
+- PencilKit drawing persistence/rendering and empty-cache behavior
+- PDF page rendering, text annotation, flattened export, and preview generation
+- notebook cover+page PDF export
+- long text-note PDF pagination
 
 What unit tests cannot cover — PencilKit latency, Apple Pencil eraser/lasso, PDFKit rendering fidelity, file pickers, free-account signing — is explicitly listed as **not device tested** until exercised on an iPad.

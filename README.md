@@ -27,16 +27,16 @@ Codenote is a native iPadOS app built with **SwiftUI, SwiftData, PencilKit, and 
 | PencilKit notebooks, tools, shapes, pages | Yes | Yes | No | No |
 | PDF import, ink, highlighter, text boxes, export | Yes | Yes | No | No |
 | Backup / merge-restore (`.zip`) | Yes | Yes | Yes (ZIP + manifest) | No |
-| GitHub Actions macOS build → IPA | Yes | Yes (run #3) | 16 unit tests passed | N/A |
+| GitHub Actions macOS build → IPA | Yes | Yes (run #5) | 20/20 unit tests passed | N/A |
 | Free-Apple-ID installation flow | Documented | N/A | N/A | No |
 
-**Verified build:** [Actions run #47111673868](https://github.com/fadell-new/codenote/actions/runs/47111673868) · **Verified tests:** [Actions run #47111867686](https://github.com/fadell-new/codenote/actions/runs/47111867686) (16/16).
+**Verified build:** [Actions run #47116386885](https://github.com/fadell-new/codenote/actions/runs/47116386885) · **Verified tests:** [Actions run #47116397741](https://github.com/fadell-new/codenote/actions/runs/47116397741) (20/20).
 
 | Artifact | Value |
 |---|---|
-| IPA | `Codenote-1.0.0-3.ipa` |
-| Size | 1,593,756 bytes |
-| SHA-256 | `574bcb0d5def8550b39e0ca611f63f6c02c15532a58b21d395d39f14d4d23c8c` |
+| IPA | `Codenote-1.0.0-5.ipa` |
+| Size | 1,594,004 bytes |
+| SHA-256 | `fa9ceae8c275be32ecbb59e6ca6966d7ca355488dd451de4f3336b164c77a5b6` |
 | Bundle | `com.codenote.app` · iPadOS 17.0+ · arm64 · iPad only |
 | Bundle checks | `Assets.car`, app icon, `PrivacyInfo.xcprivacy`, PDF document type all present |
 
@@ -188,7 +188,7 @@ This project distinguishes states honestly:
 - **Device tested** — exercised on a physical iPad.
 - **Not tested** — not yet verified.
 
-The source compiles and all 16 unit tests pass on an iPad simulator. Physical-iPad testing has not happened yet. Do not treat PencilKit, PDF rendering, file pickers, Split View, or installation as device-verified until [docs/BUILD_VERIFICATION.md](docs/BUILD_VERIFICATION.md) says so.
+The source compiles and all 20 unit/integration tests pass on an iPad simulator. Physical-iPad testing has not happened yet. Do not treat PencilKit, PDF rendering, file pickers, Split View, or installation as device-verified until [docs/BUILD_VERIFICATION.md](docs/BUILD_VERIFICATION.md) says so.
 
 ## License and credits
 

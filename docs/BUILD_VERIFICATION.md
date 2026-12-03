@@ -8,10 +8,10 @@ This file records actual evidence from the repository's GitHub Actions runs.
 |---|---|---|
 | Source complete | Yes | 73 tracked files; 36 Swift source/test files |
 | Local Windows syntax parse | Passed | Swift 6.4.3 `swiftc -frontend -parse` over every Swift file |
-| GitHub Actions macOS build | **Passed** | [Run #47111673868](https://github.com/fadell-new/codenote/actions/runs/47111673868), commit `2e70a4c` |
+| GitHub Actions macOS build | **Passed** | [Run #47116386885](https://github.com/fadell-new/codenote/actions/runs/47116386885), commit `dfefa56` |
 | XcodeGen project generation | Passed | XcodeGen installed and generated on the macOS runner |
-| Unit tests on iPad Simulator | **Passed** | [Run #47111867686](https://github.com/fadell-new/codenote/actions/runs/47111867686) — 16/16, 0 failures |
-| IPA artifact produced | **Passed** | `Codenote-1.0.0-3.ipa`, 1,593,756 bytes |
+| Unit tests on iPad Simulator | **Passed** | [Run #47116397741](https://github.com/fadell-new/codenote/actions/runs/47116397741) — 20/20, 0 failures |
+| IPA artifact produced | **Passed** | `Codenote-1.0.0-5.ipa`, 1,594,004 bytes |
 | Bundle resource packaging | **Passed** | `Assets.car`, app icons, `PrivacyInfo.xcprivacy`, PDF document type verified inside the IPA |
 | Physical iPad install | **Not tested** | Requires the user's iPad and Apple-ID signing |
 | Device-tested PencilKit/PDF behaviour | **Not tested** | Requires a physical iPad and Apple Pencil |
@@ -53,13 +53,13 @@ Run #47110186268 (commit `8ed7d89`) compiled and packaged successfully, and test
 
 | Field | Value |
 |---|---|
-| Artifact | `Codenote-1.0.0-3.ipa` |
-| Size | 1,593,756 bytes |
-| SHA-256 | `574bcb0d5def8550b39e0ca611f63f6c02c15532a58b21d395d39f14d4d23c8c` |
+| Artifact | `Codenote-1.0.0-5.ipa` |
+| Size | 1,594,004 bytes |
+| SHA-256 | `fa9ceae8c275be32ecbb59e6ca6966d7ca355488dd451de4f3336b164c77a5b6` |
 | Local hash check | Matches the artifact's `.sha256` file |
 | Bundle ID | `com.codenote.app` |
 | Display name | Codenote |
-| Version | 1.0.0 (build 3) |
+| Version | 1.0.0 (build 5) |
 | Minimum OS | 17.0 |
 | Architectures | arm64 (`Mach-O 64-bit`, executable) |
 | Device family | iPad |
@@ -84,13 +84,14 @@ Payload/Codenote.app/
 
 Simulator: first available iPad runtime on the runner (the workflow selects it dynamically).
 
-Final test run: **16 tests, 0 failures, 0 unexpected**.
+Final test run: **20 tests, 0 failures, 0 unexpected**.
 
 | Suite | Tests |
 |---|---|
 | `DataModelTests` | 4 |
 | `PaperGeometryTests` | 3 |
 | `RichTextArchiveTests` | 2 |
+| `ServiceIntegrationTests` | 4 |
 | `StorageManagerTests` | 3 |
 | `ZipArchiveTests` | 4 |
 
@@ -102,6 +103,10 @@ The tests cover:
 - Atomic file storage and directory enumeration
 - Paper template geometry
 - ZIP writer/reader round-trip with Unicode names, CRC-32, empty archive, and unsafe-path rejection
+- PencilKit drawing save/load/render and empty-cache cleanup
+- PDF rendering, text annotations, flattened export, and preview generation
+- Notebook cover + page PDF export
+- Long text-note PDF pagination
 
 ## What is *not* proven
 

@@ -49,6 +49,7 @@ final class DrawingStore {
         cache.setObject(Box(drawing), forKey: cacheKey)
 
         guard drawing.strokes.count > 0 else {
+            cache.removeObject(forKey: cacheKey)
             queue.async {
                 try? FileManager.default.removeItem(at: target)
                 if let completion {
@@ -81,7 +82,12 @@ final class DrawingStore {
     /// this newer snapshot afterwards.
     func saveNow(_ drawing: PKDrawing, noteID: UUID, key: String) {
         let target = url(noteID: noteID, key: key)
-        cache.setObject(Box(drawing), forKey: "\(noteID.uuidString)-\(key)" as NSString)
+        let cacheKey = "\(noteID.uuidString)-\(key)" as NSString
+        if drawing.strokes.isEmpty {
+            cache.removeObject(forKey: cacheKey)
+        } else {
+            cache.setObject(Box(drawing), forKey: cacheKey)
+        }
         queue.sync {
             do {
                 try FileManager.default.createDirectory(

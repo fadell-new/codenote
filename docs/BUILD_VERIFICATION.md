@@ -8,11 +8,11 @@ This file records actual evidence from the repository's GitHub Actions runs.
 |---|---|---|
 | Source complete | Yes | 74 tracked files; 38 Swift source/test files |
 | Local Windows syntax parse | Passed | Swift 6.4.3 `swiftc -frontend -parse` over every Swift file |
-| GitHub Actions macOS build | **Passed** | [Run #47116386885](https://github.com/fadell-new/codenote/actions/runs/47116386885), commit `dfefa56` |
+| GitHub Actions macOS build | **Passed** | [Run #47120249666](https://github.com/fadell-new/codenote/actions/runs/47120249666), commit `faaf7cd` |
 | XcodeGen project generation | Passed | XcodeGen installed and generated on the macOS runner |
-| Unit tests on iPad Simulator | **Passed** | [Run #47116397741](https://github.com/fadell-new/codenote/actions/runs/47116397741) — 20/20, 0 failures |
-| IPA artifact produced | **Passed** | CI artifact `Codenote-1.0.0-5.ipa`; release asset `Codenote-1.0.0.ipa` |
-| GitHub Release workflow | **Passed** | [Release v1.0.0](https://github.com/fadell-new/codenote/releases/tag/v1.0.0), [run #47119243830](https://github.com/fadell-new/codenote/actions/runs/47119243830) |
+| Unit tests on iPad Simulator | **Passed** | [Run #47120262592](https://github.com/fadell-new/codenote/actions/runs/47120262592) — 20/20, 0 failures |
+| IPA artifact produced | **Passed** | v1.0.1 CI artifact `Codenote-1.0.1-6.ipa`; v1.0.1 release build follows the tag |
+| GitHub Release workflow | **Passed for v1.0.0; v1.0.1 pending** | [v1.0.0](https://github.com/fadell-new/codenote/releases/tag/v1.0.0) |
 | Bundle resource packaging | **Passed** | `Assets.car`, app icons, `PrivacyInfo.xcprivacy`, PDF document type verified inside the IPA |
 | Physical iPad install | **Not tested** | Requires the user's iPad and Apple-ID signing |
 | Device-tested PencilKit/PDF behaviour | **Not tested** | Requires a physical iPad and Apple Pencil |
@@ -52,7 +52,25 @@ Run #47110186268 (commit `8ed7d89`) compiled and packaged successfully, and test
 
 ## Verified artifacts
 
-### Durable release
+### Latest verified build (v1.0.1)
+
+| Field | Value |
+|---|---|
+| Build | [Run #47120249666](https://github.com/fadell-new/codenote/actions/runs/47120249666) |
+| Tests | [Run #47120262592](https://github.com/fadell-new/codenote/actions/runs/47120262592) — 20/20 |
+| CI artifact | `Codenote-1.0.1-6.ipa` |
+| Size | 1,594,502 bytes |
+| SHA-256 | `91dab88258a82dbdbb1394c46863bfb66f770a416b0ddbed176878482e76aa9c` |
+| Local hash check | Matches the artifact's `.sha256` file |
+| Bundle ID | `com.codenote.app` |
+| Display name | Codenote |
+| Version | 1.0.1 (build 6) |
+| Minimum OS | 17.0 |
+| Bundle checks | `Assets.car`, app icon, `PrivacyInfo.xcprivacy` present |
+
+The durable v1.0.1 release is rebuilt from the release tag and is listed on the GitHub Releases page with its own `.sha256`.
+
+### Previous durable release (v1.0.0)
 
 | Field | Value |
 |---|---|
@@ -61,22 +79,7 @@ Run #47110186268 (commit `8ed7d89`) compiled and packaged successfully, and test
 | Artifact | `Codenote-1.0.0.ipa` |
 | Size | 1,594,004 bytes |
 | SHA-256 | `cefbe02c5b09cb4831b4bf2f33b5e13f6ef61e3246860ccf8910182194c264c7` |
-| Local hash check | Matches the release `.sha256` file |
-| Bundle ID | `com.codenote.app` |
-| Display name | Codenote |
 | Version | 1.0.0 (build 1) |
-| Minimum OS | 17.0 |
-
-### CI artifact from the verified build
-
-| Field | Value |
-|---|---|
-| Artifact | `Codenote-1.0.0-5.ipa` |
-| Size | 1,594,004 bytes |
-| SHA-256 | `fa9ceae8c275be32ecbb59e6ca6966d7ca355488dd451de4f3336b164c77a5b6` |
-| Local hash check | Matches the artifact's `.sha256` file |
-| Version | 1.0.0 (build 5) |
-| Minimum OS | 17.0 |
 | Architectures | arm64 (`Mach-O 64-bit`, executable) |
 | Device family | iPad |
 | Scene manifest | Single window |
@@ -130,7 +133,7 @@ The tests cover:
 - Apple Pencil latency, pressure, lasso, vector eraser, and shape rendering are unverified on hardware.
 - PDFKit rendering/export, Photos/Files pickers, share sheet, Split View, and free-Apple-ID signing are unverified on hardware.
 - The unsigned IPA cannot be installed directly. See `docs/INSTALL_IPAD.md`.
-- CI artifacts expire after 14 days; use the durable [v1.0.0 release](https://github.com/fadell-new/codenote/releases/tag/v1.0.0) instead.
+- CI artifacts expire after 14 days; use the durable GitHub Releases page instead.
 
 ## Reproduce
 

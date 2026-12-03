@@ -64,7 +64,7 @@
 
 ## Planned next steps
 
-1. Install the signed v1.0.0 build on a physical iPad and launch it.
+1. Install the signed v1.0.1 build on a physical iPad and launch it.
 2. Exercise PencilKit ink, eraser, lasso, shapes, and page switching with Apple Pencil.
 3. Exercise PDF import, annotation, text boxes, page rail, and export.
 4. Verify file pickers, share sheet, Split View, Stage Manager, and dark mode.

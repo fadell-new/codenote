@@ -163,7 +163,7 @@ Status vocabulary: **Implemented** (code/UI wired), **Compiled** (macOS CI build
 | Backup manifest Codable | Included above |
 | Rich-text archive with Thai + attachment + tabbed table | 2 tests passed |
 | PencilKit persistence/rendering + PDF render/annotate/flatten + notebook/text export | 4 tests passed |
-| Swift compilation / XcodeGen / IPA packaging | Passed on macOS run #5 |
+| Swift compilation / XcodeGen / IPA packaging | Passed on macOS run #6 (v1.0.1) |
 | iPad Simulator test suite | 20/20 passed |
 | Real iOS Simulator UI | Not tested |
 | PencilKit on Apple Pencil | Not device tested |

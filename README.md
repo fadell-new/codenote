@@ -1,0 +1,187 @@
+<p align="center">
+  <img src="Resources/Assets.xcassets/AppIcon.appiconset/Icon-1024.png" width="112" alt="Codenote app icon">
+</p>
+
+<h1 align="center">Codenote</h1>
+
+<p align="center"><strong>A native iPad notebook for handwriting, rich text, and PDF markup.</strong><br>
+Offline-first. Local-only. No account, no subscription, no mandatory internet.</p>
+
+---
+
+Codenote is a native iPadOS app built with **SwiftUI, SwiftData, PencilKit, and PDFKit**. It is developed entirely on Windows and compiled on a GitHub-hosted macOS runner, then signed on the iPad with the user's own Apple ID through a sideloading tool.
+
+> **This repository intentionally ships an unsigned `.ipa`.** An unsigned IPA cannot be installed directly on an iPad. See [Install on iPad](docs/INSTALL_IPAD.md).
+
+## Status
+
+| Area | Implemented | Compiled | Automated tests | Device tested |
+|---|---|---|---|---|
+| Library, folders, tags, search, favourites, trash | Yes | Pending CI | Partial (data model) | No |
+| Rich text notes (Thai/multilingual) | Yes | Pending CI | No | No |
+| PencilKit notebooks, tools, shapes, pages | Yes | Pending CI | No | No |
+| PDF import, ink, highlighter, text boxes, export | Yes | Pending CI | No | No |
+| Backup / merge-restore (`.zip`) | Yes | Pending CI | Yes (ZIP + manifest) | No |
+| GitHub Actions macOS build → IPA | Yes | Pending first run | Pipeline | No |
+| Free-Apple-ID installation flow | Documented | N/A | N/A | No |
+
+Status is updated in [docs/FEATURES.md](docs/FEATURES.md) and [docs/BUILD_VERIFICATION.md](docs/BUILD_VERIFICATION.md) after each run.
+
+## What is inside
+
+### Library
+- Sidebar with All Notes, Recent, Favourites, folders, tags, and Recently Deleted.
+- Grid and list layouts, sort by last edited / created / title, live search across titles, text, tags, and folder names.
+- Note cards with notebook covers, text previews, and PDF page previews.
+- Drag notes onto a folder. Context menus for favourite, duplicate, move, tag, export, restore, and delete.
+- Automatic 30-day cleanup for Recently Deleted.
+
+### Notebooks
+- Unlimited pages with Blank, Ruled, Grid, Dotted, Cornell, and Music Sheet paper.
+- Custom PencilKit tools: pen, pencil, highlighter, eraser, lasso.
+- Real vector shape tool: line, arrow, rectangle, ellipse.
+- Colour palette + custom colour, stroke width, undo/redo, clear page.
+- Page rail with live thumbnails, page reordering, duplication, deletion, and paper changes.
+- Autosave after every stroke (debounced), plus synchronous flush when the app backgrounds or exports.
+
+### Rich text
+- Native `UITextView` using TextKit 1 for reliable tables, attachments, and multilingual editing.
+- Headings, bold, italic, underline, strikethrough, text colour, highlight, bullet/numbered lists, interactive checklists.
+- Links, inline images from Photos or Files, and insertable tables.
+- Thai and other complex scripts use Apple's native text stack and keyboard input.
+- Autosave into a crash-safe archived rich-text document; plain text is indexed in SwiftData for search.
+
+### PDF workspace
+- Import from Files or open a PDF in Codenote.
+- Clean PDF rendering with an editable ink layer: pen, highlighter, eraser, lasso.
+- Text boxes placed above the page, stored in a sidecar file, and included in exports.
+- Page navigation, page thumbnail rail, and flattened PDF export preserving ink and text.
+- PDF text is indexed for search on import.
+
+### Export and backup
+- Export any note as a PDF; export notebook/PDF pages as PNG.
+- Native share sheet for saving to Files or sending elsewhere.
+- One-file `.zip` backup of metadata, text, drawings, PDFs, and previews.
+- Restore merges by UUID: existing notes are kept and duplicates are skipped, rather than overwriting your library.
+
+## Build pipeline (Windows → GitHub → iPad)
+
+```text
+Windows editor (VS Code)
+        │  git push
+        ▼
+GitHub Actions · macos-latest
+        │  brew install xcodegen
+        │  xcodegen generate
+        │  xcodebuild (CODE_SIGNING_ALLOWED=NO)
+        │  Payload/ → zip → unsigned .ipa
+        ▼
+Artifact: Codenote-x.y.z-<run>.ipa
+        │  download on Windows
+        ▼
+Sideloadly / AltStore / iPASide
+        │  signs with YOUR Apple ID on YOUR PC
+        ▼
+iPad · trust profile · Developer Mode if requested
+```
+
+No `.xcodeproj` is committed. [`project.yml`](project.yml) is the single source of truth and XcodeGen regenerates the project on the runner. All build settings are reproducible.
+
+- Build workflow: [`.github/workflows/build.yml`](.github/workflows/build.yml)
+- Tests workflow: [`.github/workflows/tests.yml`](.github/workflows/tests.yml)
+- Release workflow: [`.github/workflows/release.yml`](.github/workflows/release.yml)
+- Manual `workflow_dispatch` is enabled for builds and tests.
+- Free-plan macOS minutes are limited. Routine builds run on `main` and manual dispatch; tests run on pull requests and manual dispatch.
+
+## Quick start on Windows
+
+Prerequisites: Windows 10/11, Git, and a GitHub account. No Mac is required.
+
+1. Authenticate GitHub CLI once:
+   ```powershell
+   winget install GitHub.cli
+   gh auth login
+   ```
+2. Create and push the repository:
+   ```powershell
+   cd "path\to\codenote"
+   git init
+   git add .
+   git commit -m "Build Codenote"
+   gh repo create codenote --private --source . --remote origin --push
+   ```
+3. Open **Actions → Build Unsigned iPad IPA** on GitHub. The first run starts automatically after the push.
+4. Download the `Codenote-<version>-<run>` artifact, verify the `.sha256`, then sign the IPA with your own Apple ID as described in [docs/INSTALL_IPAD.md](docs/INSTALL_IPAD.md).
+
+Detailed instructions: [Windows setup](docs/SETUP_WINDOWS.md) · [iPad install](docs/INSTALL_IPAD.md).
+
+## Signature and installation reality
+
+Codenote does not include certificates, Apple ID credentials, provisioning profiles, or enterprise-signing tricks. The IPA is unsigned by design.
+
+| Fact | Consequence |
+|---|---|
+| Unsigned IPA | Cannot be installed directly; a sideloading tool must sign it. |
+| Free Apple ID | Signature expires after **7 days**; re-sign to continue. |
+| Free Apple ID | **3 sideloaded apps per iPad** at once. |
+| Free Apple ID | Roughly **10 App IDs per week**; avoid deleting/recreating App IDs needlessly. |
+| No jailbreak | Required; Codenote never asks you to jailbreak. |
+| No enterprise certificate | Not allowed or needed. |
+
+These are Apple's limits, not settings in Codenote. See [Install on iPad](docs/INSTALL_IPAD.md) for the full procedure and the iPASide evaluation.
+
+## Project structure
+
+```text
+Codenote/
+├── App/                 App entry, app model, root navigation, commands
+├── Core/
+│   ├── Models/          SwiftData Note, Page, Folder + enums
+│   ├── Storage/         Atomic file storage, PencilKit and rich-text stores
+│   └── Services/        PDF, export, ZIP, backup
+├── DesignSystem/        Colour tokens, typography, components, paper rendering
+├── Features/
+│   ├── Home/            Library, cards, search, context menus
+│   ├── Sidebar/         Sidebar, folders, tag editing
+│   ├── Editor/          Text editor, rich-text engine, tags
+│   ├── Handwriting/     PencilKit canvas, tools, shape geometry, thumbnails
+│   ├── Notebooks/       Notebook editor, page rail, page manager
+│   ├── PDF/             PDF editor, toolbar, page rail
+│   ├── Settings/        Preferences and data tools
+│   └── ImportExport/    Share sheet and restore confirmation
+├── Resources/           Asset catalog, privacy manifest
+├── Tests/               XCTest unit tests
+├── project.yml          XcodeGen spec (single source of truth)
+├── VERSION              Marketing version
+└── .github/workflows/   macOS build, tests, release
+```
+
+More detail: [Architecture](docs/ARCHITECTURE.md) · [Design system](docs/DESIGN.md) · [Feature report](docs/FEATURES.md) · [Known issues](docs/KNOWN_ISSUES.md).
+
+## Data and privacy
+
+- SwiftData stores note, page, folder, and tag metadata.
+- Drawings are separate PencilKit files; rich text is a separate archived document; PDFs are stored as original files.
+- Files are written atomically. Drawings autosave on a debounce and flush synchronously on background/export.
+- No analytics, no tracking, no network calls, no account. The app works in airplane mode.
+- Privacy manifest: [Resources/PrivacyInfo.xcprivacy](Resources/PrivacyInfo.xcprivacy).
+
+## Verification language
+
+This project distinguishes states honestly:
+
+- **Implemented** — feature code and UI are wired.
+- **Compiled** — the GitHub Actions macOS build succeeded.
+- **Automated tested** — unit tests passed on a simulator.
+- **Device tested** — exercised on a physical iPad.
+- **Not tested** — not yet verified.
+
+As of the initial implementation, laptop/device testing has not happened. Do not treat it as device-verified until [docs/BUILD_VERIFICATION.md](docs/BUILD_VERIFICATION.md) says so.
+
+## License and credits
+
+MIT. See [LICENSE](LICENSE).
+
+Build-pipeline pattern inspired by the MIT-licensed [hoangnd107/ios-swiftui-app-template](https://github.com/hoangnd107/ios-swiftui-app-template) (XcodeGen + unsigned IPA on GitHub Actions). Codenote is an independent application and does not include assets or code from Goodnotes, CollaNote, Apple Notes, Notability, or other note apps.
+
+Apple, iPad, iPadOS, Apple Pencil, SwiftUI, SwiftData, PencilKit, and PDFKit are trademarks of Apple Inc. Codenote is not affiliated with Apple.

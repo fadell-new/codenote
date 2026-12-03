@@ -1,0 +1,107 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish IPA
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Validate version
+        id: version
+        run: |
+          set -euo pipefail
+          VERSION=$(tr -d ' \t\n\r' < VERSION)
+          TAG="${GITHUB_REF_NAME#v}"
+          if [ "$VERSION" != "$TAG" ]; then
+            echo "::error::Tag v$TAG does not match VERSION $VERSION"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Codenote.xcodeproj \
+            -scheme Codenote \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            clean build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            MARKETING_VERSION="$VERSION" \
+            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            2>&1 | tee xcodebuild.log
+
+      - name: Package IPA
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          APP_PATH=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -1)
+          test -n "$APP_PATH"
+          rm -rf Payload dist
+          mkdir -p Payload dist
+          cp -R "$APP_PATH" Payload/
+          IPA="Codenote-${VERSION}.ipa"
+          zip -qq -r "dist/$IPA" Payload
+          (cd dist && shasum -a 256 "$IPA" > "$IPA.sha256")
+          ls -lh dist
+
+      - name: Create release notes
+        run: |
+          cat > release-notes.md <<'EOF'
+          ## Codenote for iPad
+
+          A native iPadOS notebook for handwriting, rich text and PDF markup.
+
+          ### Install
+
+          1. Download the `.ipa` below.
+          2. On Windows, sign and install it with **Sideloadly** (or AltStore / iPASide) using your own Apple ID. See `docs/INSTALL_IPAD.md`.
+          3. On iPad, trust the developer profile in **Settings → General → VPN & Device Management**.
+          4. If iPadOS asks, enable **Developer Mode** and restart.
+
+          ### Important signing facts
+
+          - This IPA is **unsigned**. It cannot be installed directly.
+          - A free Apple ID signature expires after **7 days**; re-sign to keep using the app.
+          - Apple limits free accounts to **3 sideloaded apps per device** and roughly **10 App IDs per week**.
+          - No Apple ID credentials are stored in this repository.
+
+          ### Verify
+
+          Use the attached `.sha256` file to verify the IPA before signing it.
+          EOF
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            dist/*.ipa dist/*.sha256 \
+            --title "Codenote ${GITHUB_REF_NAME}" \
+            --notes-file release-notes.md

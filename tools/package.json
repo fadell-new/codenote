@@ -1,0 +1,11 @@
+{
+  "name": "codenote-assets",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "icons": "node make-icon.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}

@@ -1,0 +1,45 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="field" x1="170" y1="120" x2="860" y2="940" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3A5D4F"/>
+      <stop offset="1" stop-color="#243B32"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="330" y1="210" x2="700" y2="840" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FBF7EC"/>
+      <stop offset="1" stop-color="#F2EADA"/>
+    </linearGradient>
+    <filter id="shadow" x="180" y="110" width="700" height="860" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="26" stdDeviation="30" flood-color="#0B1510" flood-opacity="0.38"/>
+    </filter>
+    <filter id="soft" x="200" y="120" width="660" height="820" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#field)"/>
+  <circle cx="250" cy="176" r="290" fill="#4A7160" opacity="0.20" filter="url(#soft)"/>
+  <circle cx="820" cy="880" r="260" fill="#17281F" opacity="0.35" filter="url(#soft)"/>
+
+  <g transform="rotate(-3 512 512)" filter="url(#shadow)">
+    <rect x="322" y="212" width="420" height="620" rx="28" fill="#E4D8C1"/>
+    <rect x="302" y="192" width="420" height="620" rx="28" fill="url(#paper)"/>
+
+    <path d="M642 192H694C698.4 192 702 195.6 702 200V250L642 192Z" fill="#E7DDC9"/>
+    <path d="M642 192L702 250H650C645.6 250 642 246.4 642 242V192Z" fill="#D8CCB4"/>
+
+    <rect x="350" y="292" width="86" height="16" rx="8" fill="#3C5F51"/>
+    <rect x="350" y="338" width="70" height="10" rx="5" fill="#C3BAA9"/>
+
+    <g fill="#CBC3B3">
+      <rect x="350" y="420" width="316" height="12" rx="6"/>
+      <rect x="350" y="478" width="316" height="12" rx="6"/>
+      <rect x="350" y="536" width="316" height="12" rx="6"/>
+      <rect x="350" y="594" width="252" height="12" rx="6"/>
+      <rect x="350" y="652" width="316" height="12" rx="6"/>
+      <rect x="350" y="710" width="184" height="12" rx="6"/>
+    </g>
+
+    <path d="M622 192H654V314L638 296L622 314V192Z" fill="#B97A44"/>
+    <rect x="302" y="792" width="420" height="20" rx="10" fill="#EAE0CD" opacity="0.75"/>
+  </g>
+</svg>

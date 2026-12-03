@@ -1,0 +1,159 @@
+name: Build Unsigned iPad IPA
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "**.md"
+      - "LICENSE"
+      - ".gitignore"
+  workflow_dispatch:
+
+concurrency:
+  group: codenote-build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compile and package IPA
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Read version
+        id: version
+        run: |
+          set -euo pipefail
+          VERSION=$(tr -d ' \t\n\r' < VERSION)
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::VERSION must be a semantic version, got '$VERSION'"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Codenote $VERSION" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphoneos || true
+
+      - name: Build
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Codenote.xcodeproj \
+            -scheme Codenote \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            clean build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            MARKETING_VERSION="$VERSION" \
+            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            2>&1 | tee xcodebuild.log
+
+      - name: Package IPA
+        id: package
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          APP_PATH=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -1)
+          if [ -z "$APP_PATH" ]; then
+            echo "::error::The build produced no .app bundle."
+            exit 1
+          fi
+          echo "App bundle: $APP_PATH"
+
+          rm -rf Payload dist
+          mkdir -p Payload dist
+          cp -R "$APP_PATH" Payload/
+
+          IPA="Codenote-${VERSION}-${GITHUB_RUN_NUMBER}.ipa"
+          zip -qq -r "dist/$IPA" Payload
+          (cd dist && shasum -a 256 "$IPA" > "$IPA.sha256")
+
+          echo "ipa=$IPA" >> "$GITHUB_OUTPUT"
+          echo "size=$(du -h "dist/$IPA" | cut -f1)" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(cut -d' ' -f1 "dist/$IPA.sha256")" >> "$GITHUB_OUTPUT"
+
+          echo "--- Bundle identity ---"
+          plutil -extract CFBundleIdentifier raw "$APP_PATH/Info.plist"
+          plutil -extract CFBundleShortVersionString raw "$APP_PATH/Info.plist"
+          plutil -extract MinimumOSVersion raw "$APP_PATH/Info.plist"
+          lipo -info "$APP_PATH/Codenote"
+
+      - name: Write build summary
+        if: success()
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          IPA: ${{ steps.package.outputs.ipa }}
+          IPA_SIZE: ${{ steps.package.outputs.size }}
+          IPA_SHA: ${{ steps.package.outputs.sha256 }}
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<EOF
+
+          ### ✅ Build succeeded
+
+          | | |
+          |---|---|
+          | App | Codenote $VERSION (iPadOS) |
+          | IPA | \`$IPA\` |
+          | Size | $IPA_SIZE |
+          | SHA-256 | \`$IPA_SHA\` |
+          | Commit | \`$GITHUB_SHA\` |
+          | Runner | macOS latest |
+
+          > **This IPA is unsigned.** It cannot be installed on an iPad as-is. Sign it with your own Apple ID using a sideloading tool (Sideloadly, AltStore, or iPASide) as described in \`docs/INSTALL_IPAD.md\`.
+          >
+          > Free Apple ID signatures expire after 7 days and only 3 sideloaded apps can be installed at once.
+          EOF
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Codenote-${{ steps.version.outputs.version }}-${{ github.run_number }}
+          path: |
+            dist/*
+            xcodebuild.log
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Report build errors
+        if: failure()
+        run: |
+          echo "### ❌ Build failed" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f xcodebuild.log ]; then
+            {
+              echo '```'
+              grep -E "error:|BUILD FAILED|The following build commands failed" xcodebuild.log | tail -60 || true
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload failed build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Codenote-failed-build-${{ github.run_number }}
+          path: xcodebuild.log
+          if-no-files-found: ignore
+          retention-days: 7

@@ -6,7 +6,7 @@
 - **Free Apple ID signatures expire after 7 days.** Re-sign before expiry. Deletion removes local app data; make a backup first.
 - **Three sideloaded apps per iPad** on a free Apple ID, and roughly 10 App IDs per week.
 - **No physical iPad test has been performed yet.** The status report distinguishes compile/test/device states. Do not read “implemented” as “device verified”.
-- **GitHub Actions free minutes are finite.** macOS jobs use a 10× multiplier on private repositories. Repeated builds are intentionally limited.
+- **Actions minutes depend on repository visibility.** The public repository has unmetered standard GitHub-hosted runners; a private copy would consume the free minutes with a 10× macOS multiplier. Tests are triggered manually or on pull requests to avoid unnecessary runs.
 - App Store distribution is not prepared: no App Store signing, screenshots, metadata, or review assets.
 
 ## Handwriting
@@ -64,9 +64,10 @@
 
 ## Planned next steps
 
-1. Build in GitHub Actions and resolve every compiler warning/error.
-2. Run unit tests on the iPad simulator.
-3. Install on a physical iPad with Apple Pencil and exercise all ink/PDF flows.
-4. Fix any layout, tabbed-table, or PDF rendering issues found on-device.
-5. Add device-verified screenshots and update the status tables.
-6. Consider: zoom writing, sticky notes, image cropping, handwriting OCR, native PDF annotations.
+1. Install the signed v1.0.0 build on a physical iPad and launch it.
+2. Exercise PencilKit ink, eraser, lasso, shapes, and page switching with Apple Pencil.
+3. Exercise PDF import, annotation, text boxes, page rail, and export.
+4. Verify file pickers, share sheet, Split View, Stage Manager, and dark mode.
+5. Fix any layout, tabbed-table, or PDF rendering issues found on-device.
+6. Add device-verified screenshots and update the status tables.
+7. Consider: zoom writing, sticky notes, image cropping, handwriting OCR, native PDF annotations.

@@ -30,13 +30,17 @@ Codenote is a native iPadOS app built with **SwiftUI, SwiftData, PencilKit, and 
 | GitHub Actions macOS build → IPA | Yes | Yes (run #5) | 20/20 unit tests passed | N/A |
 | Free-Apple-ID installation flow | Documented | N/A | N/A | No |
 
-**Verified build:** [Actions run #47116386885](https://github.com/fadell-new/codenote/actions/runs/47116386885) · **Verified tests:** [Actions run #47116397741](https://github.com/fadell-new/codenote/actions/runs/47116397741) (20/20).
+**Verified build:** [Actions run #47116386885](https://github.com/fadell-new/codenote/actions/runs/47116386885) · **Verified tests:** [Actions run #47116397741](https://github.com/fadell-new/codenote/actions/runs/47116397741) (20/20) · **Release:** [v1.0.0](https://github.com/fadell-new/codenote/releases/tag/v1.0.0).
+
+### Download
+
+The unsigned IPA is attached to [GitHub Releases](https://github.com/fadell-new/codenote/releases/tag/v1.0.0). Download `Codenote-1.0.0.ipa`, verify its SHA-256, then sign it yourself as described in [docs/INSTALL_IPAD.md](docs/INSTALL_IPAD.md).
 
 | Artifact | Value |
 |---|---|
-| IPA | `Codenote-1.0.0-5.ipa` |
+| Release IPA | `Codenote-1.0.0.ipa` |
 | Size | 1,594,004 bytes |
-| SHA-256 | `fa9ceae8c275be32ecbb59e6ca6966d7ca355488dd451de4f3336b164c77a5b6` |
+| SHA-256 | `cefbe02c5b09cb4831b4bf2f33b5e13f6ef61e3246860ccf8910182194c264c7` |
 | Bundle | `com.codenote.app` · iPadOS 17.0+ · arm64 · iPad only |
 | Bundle checks | `Assets.car`, app icon, `PrivacyInfo.xcprivacy`, PDF document type all present |
 
@@ -122,8 +126,8 @@ Prerequisites: Windows 10/11, Git, and a GitHub account. No Mac is required.
    winget install GitHub.cli
    gh auth login
    ```
-3. Open **Actions → Build Unsigned iPad IPA** on GitHub. Builds run on pushes to `main`, or manually with **Run workflow**.
-4. Download the `Codenote-<version>-<run>` artifact, verify the `.sha256`, then sign the IPA with your own Apple ID as described in [docs/INSTALL_IPAD.md](docs/INSTALL_IPAD.md).
+3. Download the latest unsigned IPA from [Releases](https://github.com/fadell-new/codenote/releases), or from the **Actions → Build Unsigned iPad IPA** artifact.
+4. Verify the `.sha256`, then sign the IPA with your own Apple ID as described in [docs/INSTALL_IPAD.md](docs/INSTALL_IPAD.md).
 
 Detailed instructions: [Windows setup](docs/SETUP_WINDOWS.md) · [iPad install](docs/INSTALL_IPAD.md).
 

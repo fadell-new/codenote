@@ -56,7 +56,7 @@ Not automatable in this environment without a simulator/device:
 
 - PencilKit stroke latency and Apple Pencil behaviour
 - PDFKit page render fidelity and export
-- TextKit table rendering
+- Tab-aligned table rendering
 - Photos/Files pickers
 - Share sheet and free-account signing
 - Split View / Stage Manager layouts

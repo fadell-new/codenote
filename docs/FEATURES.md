@@ -43,7 +43,7 @@ Status vocabulary: **Implemented** (code/UI wired), **Compiled** (macOS CI build
 | Text colour / highlight | Implemented | Curated palettes plus custom colours. |
 | Bulleted / numbered lists | Implemented | Prefix-based, preserves inline styling. |
 | Checklists | Implemented | Tap a `☐`/`☑` glyph to toggle; toolbar insert toggle. |
-| Tables | Implemented | Native `NSTextTable` in a TextKit 1 text view. Needs device visual confirmation. |
+| Tables | Implemented (text grid) | Insert a 3-column tab-aligned editable table. This is not a native table object because the iOS SDK does not expose `NSTextTable` to Swift. |
 | Links | Implemented | Selected text becomes a link, or URL inserts at the cursor. |
 | Images | Implemented | Inline via Photos or Files; automatically downscaled and sized to fit. |
 | Thai and multilingual text | Implemented | Apple's native text input/rendering stack; no custom shaping. |
@@ -107,7 +107,7 @@ Status vocabulary: **Implemented** (code/UI wired), **Compiled** (macOS CI build
 | Sticky notes | Not implemented | Not present in v1. |
 | Shapes / lines / arrows | Implemented | Notebook shape tool. |
 | Text boxes | Implemented | PDF text annotations. Rich text body also accepts text. |
-| Tables | Implemented | Rich-text table insertion. |
+| Tables | Implemented (text grid) | Tab-aligned, fully editable text table. |
 | Page templates | Implemented | Six templates. |
 | Favourites | Implemented | |
 | Tags | Implemented | |

@@ -20,7 +20,7 @@
 
 ## Rich text
 
-- **Tables** use `NSTextTable` in a forced TextKit 1 text view. This is the intended path but needs a physical-iPad visual check.
+- **Tables are tab-aligned editable text, not table objects.** The iOS SDK does not expose `NSTextTable` to Swift. Columns align with tab stops, but long cell content can disturb the visual grid. A future version could implement an attachment-based table editor.
 - **Image crop/resize** after insertion is not available.
 - **No sticky notes.**
 - Formatting commands applied to selected text may not create separate fine-grained undo steps; typing undo/redo works through the text view's undo manager.
@@ -67,6 +67,6 @@
 1. Build in GitHub Actions and resolve every compiler warning/error.
 2. Run unit tests on the iPad simulator.
 3. Install on a physical iPad with Apple Pencil and exercise all ink/PDF flows.
-4. Fix any layout, TextKit table, or PDF rendering issues found on-device.
+4. Fix any layout, tabbed-table, or PDF rendering issues found on-device.
 5. Add device-verified screenshots and update the status tables.
 6. Consider: zoom writing, sticky notes, image cropping, handwriting OCR, native PDF annotations.

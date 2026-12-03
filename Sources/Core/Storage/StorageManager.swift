@@ -37,11 +37,11 @@ final class StorageManager {
     }
 
     var exportsDirectory: URL {
-        cacheRoot().appendingPathComponent("Exports", isDirectory: true)
+        StorageManager.cacheRoot().appendingPathComponent("Exports", isDirectory: true)
     }
 
     var restoreDirectory: URL {
-        cacheRoot().appendingPathComponent("Restore", isDirectory: true)
+        StorageManager.cacheRoot().appendingPathComponent("Restore", isDirectory: true)
     }
 
     func prepare() throws {

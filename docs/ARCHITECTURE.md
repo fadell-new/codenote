@@ -88,8 +88,8 @@ The drawing store also caches decoded drawings in memory (`NSCache` wrapper beca
 
 ## Rich text
 
-- `RichTextView` is a `UITextView` created with `usingTextLayoutManager: false` to use TextKit 1 for reliable `NSTextTable`, attachments, and printing/PDF behavior.
-- `RichTextController` wraps text storage mutations: font traits, underline/strike, colour, highlight, styles, lists, links, images, tables, and checkbox toggling.
+- `RichTextView` is a `UITextView` created with `usingTextLayoutManager: false` to use TextKit 1 for reliable attachments, tab stops, and printing/PDF behavior. The iOS SDK does not expose `NSTextTable` to Swift, so tables are tab-aligned editable text rather than table objects.
+- `RichTextController` wraps text storage mutations: font traits, underline/strike, colour, highlight, styles, lists, links, images, tabbed tables, and checkbox toggling.
 - The text view keeps a paper-coloured editor and light interface style so fixed ink and highlight colours remain legible in dark mode; surrounding chrome is dark.
 - The document is archived with `NSKeyedArchiver` requiring secure coding. If an archive cannot be decoded, the editor recovers the indexed plain text rather than showing a blank document.
 - `⌘B/I/U` and `⌘⇧H` are handled by a `UITextView` subclass.

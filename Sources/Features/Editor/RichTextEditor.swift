@@ -517,45 +517,48 @@ final class RichTextController: ObservableObject {
         let nsString = storage.string as NSString
         let needsLeadingNewline = location > 0 && nsString.character(at: location - 1) != 0x0A
 
-        let table = NSTextTable()
-        table.numberOfColumns = 3
-        table.collapsesBorders = true
+        // The iOS SDK does not expose NSTextTable to Swift, so Codenote uses
+        // a tab-aligned text table. It stays fully editable with a keyboard,
+        // works with Thai and other scripts, and survives archiving.
+        let columnWidths: [CGFloat] = [0, 182, 364]
+        let tabStops = columnWidths.map { location in
+            NSTextTab(textAlignment: .left, location: location, options: [:])
+        }
+        let paragraph = NSMutableParagraphStyle()
+        paragraph.tabStops = tabStops
+        paragraph.defaultTabInterval = 182
+        paragraph.lineSpacing = 3
+        paragraph.paragraphSpacing = 0
+
+        let headerAttributes: [NSAttributedString.Key: Any] = [
+            .font: CNUIFont.text(13, weight: .semibold),
+            .foregroundColor: ink,
+            .backgroundColor: paperFill,
+            .paragraphStyle: paragraph
+        ]
+        let cellAttributes: [NSAttributedString.Key: Any] = [
+            .font: CNUIFont.text(13),
+            .foregroundColor: ink,
+            .paragraphStyle: paragraph
+        ]
 
         let result = NSMutableAttributedString()
         if needsLeadingNewline {
             result.append(NSAttributedString(string: "\n", attributes: textView.typingAttributes))
         }
 
-        let headers = ["Item", "Notes", "Done"]
-        for row in 0..<3 {
-            for column in 0..<3 {
-                let block = NSTextTableBlock(
-                    table: table,
-                    startingRow: row,
-                    rowSpan: 1,
-                    startingColumn: column,
-                    columnSpan: 1
+        let rows = [
+            ["Item", "Notes", "Done"],
+            ["", "", ""],
+            ["", "", ""]
+        ]
+        for (index, row) in rows.enumerated() {
+            result.append(
+                NSAttributedString(
+                    string: row.joined(separator: "\t") + "\n",
+                    attributes: index == 0 ? headerAttributes : cellAttributes
                 )
-                block.setWidth(0.6, type: .absoluteValueType, for: .border)
-                block.setBorderColor(paperLine)
-                block.setWidth(6, type: .absoluteValueType, for: .padding)
-                if row == 0 {
-                    block.backgroundColor = paperFill
-                }
-
-                let paragraph = NSMutableParagraphStyle()
-                paragraph.textBlocks = [block]
-                let text = row == 0 ? headers[column] : ""
-                let cell = NSAttributedString(
-                    string: text + "\n",
-                    attributes: [
-                        .font: CNUIFont.text(13, weight: row == 0 ? .semibold : .regular),
-                        .foregroundColor: ink,
-                        .paragraphStyle: paragraph
-                    ]
-                )
-                result.append(cell)
-            }
+            )
         }
 
         result.append(NSAttributedString(string: "\n", attributes: textView.typingAttributes))

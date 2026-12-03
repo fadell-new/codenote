@@ -39,26 +39,18 @@ final class RichTextArchiveTests: XCTestCase {
         )
     }
 
-    func testSecureArchiveWithTableAndImage() throws {
+    func testSecureArchiveWithTabbedTableAndImage() throws {
         let noteID = UUID()
-        let table = NSTextTable()
-        table.numberOfColumns = 2
-        table.collapsesBorders = true
-
-        let cell = NSTextTableBlock(
-            table: table,
-            startingRow: 0,
-            rowSpan: 1,
-            startingColumn: 0,
-            columnSpan: 1
-        )
-        cell.setWidth(0.6, type: .absoluteValueType, for: .border)
-        cell.setBorderColor(UIColor(hex: 0xDAD3C4))
         let paragraph = NSMutableParagraphStyle()
-        paragraph.textBlocks = [cell]
+        paragraph.tabStops = [
+            NSTextTab(textAlignment: .left, location: 0, options: [:]),
+            NSTextTab(textAlignment: .left, location: 182, options: [:]),
+            NSTextTab(textAlignment: .left, location: 364, options: [:])
+        ]
+        paragraph.defaultTabInterval = 182
 
         let document = NSMutableAttributedString(
-            string: "Table\n",
+            string: "Item\tNotes\tDone\n\t\t\n\t\t\n",
             attributes: [
                 .font: CNUIFont.text(13),
                 .foregroundColor: UIColor(hex: 0x27251F),
@@ -79,7 +71,7 @@ final class RichTextArchiveTests: XCTestCase {
         try store.saveImmediately(document, noteID: noteID)
         let loaded = store.load(noteID: noteID)
 
-        XCTAssertNotNil(loaded, "Rich text with table and image must survive secure archiving")
+        XCTAssertNotNil(loaded, "Rich text with a tabbed table and image must survive secure archiving")
         XCTAssertEqual(loaded?.string, document.string)
     }
 }

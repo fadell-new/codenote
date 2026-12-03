@@ -45,9 +45,9 @@ Status is updated in [docs/FEATURES.md](docs/FEATURES.md) and [docs/BUILD_VERIFI
 - Autosave after every stroke (debounced), plus synchronous flush when the app backgrounds or exports.
 
 ### Rich text
-- Native `UITextView` using TextKit 1 for reliable tables, attachments, and multilingual editing.
+- Native `UITextView` using TextKit 1 for reliable attachments and multilingual editing.
 - Headings, bold, italic, underline, strikethrough, text colour, highlight, bullet/numbered lists, interactive checklists.
-- Links, inline images from Photos or Files, and insertable tables.
+- Links, inline images from Photos or Files, and insertable tab-aligned text tables.
 - Thai and other complex scripts use Apple's native text stack and keyboard input.
 - Autosave into a crash-safe archived rich-text document; plain text is indexed in SwiftData for search.
 

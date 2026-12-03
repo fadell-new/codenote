@@ -733,7 +733,6 @@ final class AppModel: ObservableObject {
 
     func applyPendingRestore() {
         guard let package = pendingRestore, !isBusy else { return }
-        showRestorePrompt = false
         let manifest = package.manifest
         let service = backups
 
@@ -745,6 +744,7 @@ final class AppModel: ObservableObject {
 
         isBusy = true
         busyLabel = "Restoring notes…"
+        showRestorePrompt = false
 
         Task {
             var copiedIDs = Set<UUID>()

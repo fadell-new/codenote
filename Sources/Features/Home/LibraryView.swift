@@ -450,6 +450,9 @@ struct NoteCard: View {
     var body: some View {
         Button {
             CNHaptics.tap()
+            if note.isTrashed {
+                app.restore(note)
+            }
             app.openNote(note)
         } label: {
             VStack(alignment: .leading, spacing: 9) {
@@ -503,7 +506,7 @@ struct NoteCard: View {
         .buttonStyle(.plain)
         .draggable(note.id.uuidString)
         .contextMenu {
-            NoteContextMenu(note: note, folders: folders)
+            noteContextMenu(note: note, folders: folders, app: app)
         }
     }
 
@@ -529,6 +532,9 @@ struct NoteRow: View {
     var body: some View {
         Button {
             CNHaptics.tap()
+            if note.isTrashed {
+                app.restore(note)
+            }
             app.openNote(note)
         } label: {
             HStack(spacing: 14) {
@@ -591,7 +597,7 @@ struct NoteRow: View {
         .buttonStyle(.plain)
         .draggable(note.id.uuidString)
         .contextMenu {
-            NoteContextMenu(note: note, folders: folders)
+            noteContextMenu(note: note, folders: folders, app: app)
         }
     }
 }
@@ -827,12 +833,9 @@ struct LocalFileImage: View {
 
 // MARK: - Context menu
 
-struct NoteContextMenu: View {
-    @EnvironmentObject private var app: AppModel
-    let note: Note
-    let folders: [Folder]
-
-    var body: some View {
+@ViewBuilder
+func noteContextMenu(note: Note, folders: [Folder], app: AppModel) -> some View {
+    Group {
         if note.isTrashed {
             Button {
                 app.restore(note)
